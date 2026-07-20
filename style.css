@@ -1,0 +1,472 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:Arial,Helvetica,sans-serif;
+
+background:linear-gradient(135deg,#ffd6e7,#fff5f8);
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:30px;
+
+overflow-x:hidden;
+
+position:relative;
+
+}
+
+/* Floating Hearts */
+
+.hearts{
+
+position:fixed;
+
+width:100%;
+
+height:100%;
+
+top:0;
+
+left:0;
+
+pointer-events:none;
+
+}
+
+.hearts span{
+
+position:absolute;
+
+bottom:-50px;
+
+font-size:28px;
+
+color:#ff5c8d;
+
+opacity:.4;
+
+animation:float 10s linear infinite;
+
+}
+
+.hearts span:nth-child(1){left:10%;animation-delay:0s;}
+.hearts span:nth-child(2){left:30%;animation-delay:2s;}
+.hearts span:nth-child(3){left:50%;animation-delay:4s;}
+.hearts span:nth-child(4){left:70%;animation-delay:6s;}
+.hearts span:nth-child(5){left:90%;animation-delay:8s;}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:.5;
+
+}
+
+100%{
+
+transform:translateY(-120vh);
+
+opacity:0;
+
+}
+
+}
+
+/* Landing Card */
+
+.card{
+
+background:white;
+
+width:90%;
+
+max-width:500px;
+
+padding:45px;
+
+border-radius:25px;
+
+text-align:center;
+
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+
+animation:fade 1.2s ease;
+
+}
+
+.card h1{
+
+color:#ff4f81;
+
+font-size:40px;
+
+margin-bottom:15px;
+
+}
+
+.card h2{
+
+margin-bottom:20px;
+
+color:#444;
+
+}
+
+.card p{
+
+font-size:18px;
+
+margin-bottom:35px;
+
+color:#666;
+
+}
+
+/* Letter */
+
+.letter-card{
+
+background:white;
+
+width:100%;
+
+max-width:700px;
+
+padding:40px;
+
+border-radius:25px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+
+animation:fade 1.2s ease;
+
+}
+
+.letter-card h1{
+
+text-align:center;
+
+font-size:40px;
+
+color:#ff4f81;
+
+margin-bottom:30px;
+
+}
+
+.letter-card p{
+
+font-size:18px;
+
+line-height:1.9;
+
+margin-bottom:18px;
+
+color:#555;
+
+}
+
+.love{
+
+text-align:center;
+
+font-size:24px;
+
+font-weight:bold;
+
+color:#ff4f81;
+
+margin-top:20px;
+
+}
+
+.quote{
+
+margin-top:35px;
+
+background:#fff0f5;
+
+padding:25px;
+
+border-radius:15px;
+
+text-align:center;
+
+font-size:20px;
+
+border-left:6px solid hotpink;
+
+color:#444;
+
+margin-bottom:30px;
+
+}
+
+.button{
+
+display:inline-block;
+
+padding:15px 35px;
+
+background:#ff4f81;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:40px;
+
+font-size:18px;
+
+transition:.3s;
+
+}
+
+.button:hover{
+
+background:#ff2f6d;
+
+transform:scale(1.05);
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+@media(max-width:600px){
+
+.card,
+.letter-card{
+
+padding:25px;
+
+}
+
+.card h1,
+.letter-card h1{
+
+font-size:30px;
+
+}
+
+.letter-card p{
+
+font-size:16px;
+
+}
+
+.button{
+
+width:100%;
+
+text-align:center;
+
+}
+
+}
+
+/* ========================= */
+/* Surprise Screen */
+/* ========================= */
+
+.surprise{
+
+    display:none;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    width:100%;
+
+    min-height:100vh;
+
+    animation:fadeIn 1s ease;
+
+}
+
+.heart{
+
+    font-size:120px;
+
+    animation:heartbeat 1s infinite;
+
+}
+
+.surprise h2{
+
+    margin-top:20px;
+
+    color:#ff4f81;
+
+    font-size:32px;
+
+}
+
+.surprise p{
+
+    margin-top:10px;
+
+    color:#666;
+
+    font-size:20px;
+
+}
+
+.loader{
+
+    width:320px;
+
+    height:16px;
+
+    background:#ffd5e5;
+
+    border-radius:50px;
+
+    margin-top:35px;
+
+    overflow:hidden;
+
+}
+
+.progress{
+
+    width:0%;
+
+    height:100%;
+
+    background:#ff4f81;
+
+    animation:loading 4s forwards;
+
+}
+
+@keyframes loading{
+
+    from{
+
+        width:0%;
+
+    }
+
+    to{
+
+        width:100%;
+
+    }
+
+}
+
+@keyframes heartbeat{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    25%{
+
+        transform:scale(1.2);
+
+    }
+
+    50%{
+
+        transform:scale(1);
+
+    }
+
+    75%{
+
+        transform:scale(1.25);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+.final-text{
+
+    margin-top:20px;
+
+    font-size:22px;
+
+    color:#555;
+
+    line-height:1.8;
+
+    max-width:500px;
+
+}
+
+#surpriseScreen h1{
+
+    margin-top:20px;
+
+    color:#ff4f81;
+
+    font-size:42px;
+
+}
